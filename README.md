@@ -1,70 +1,29 @@
-# Getting Started with Create React App
+# SimpleSpotify · On repeat
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A local React playlist for tracking the links you revisit most. The GIGIH exercise connects a responsive React interface to an Express API backed by MongoDB.
 
-## Available Scripts
+![Desktop view](docs/desktop.png)
 
-In the project directory, you can run:
+[Mobile screenshot](docs/mobile.png)
 
-### `npm start`
+## Run locally
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Start [the paired API](https://github.com/rizkyyusfian/simplespotify) with local MongoDB on port 27018. In the API directory, run `node demo.cjs` once for sample data. In this frontend directory, use Node 24 and Python 3.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```sh
+npm ci --ignore-scripts
+npm run build
+python3 -m http.server 3101 --bind 127.0.0.1 -d build
+```
 
-### `npm test`
+Open [the local demo](http://127.0.0.1:3101/). Both desktop and mobile views were checked in Chrome. This prototype uses the legacy Create React App toolchain and still has build warnings.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Try it
 
-### `npm run build`
+Add a unique title, an artist and an HTTP(S) URL. Select **Count play** and refresh to confirm persistence and ranking. **Open** follows an external link. The four fictional sample tracks use placeholder links. Counting is manual. This demo does not stream audio.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Port 3101 selects the local playlist. Set REACT_APP_LOCAL_PLAYLIST=true before building to use this mode on another port. The original Spotify OAuth experiment is separate and unverified.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Author
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Muhammad Rizky Yusfian Yusuf ([@rizkyyusfian](https://github.com/rizkyyusfian)). [MIT](LICENSE) covers original contributions only. Third-party assets, datasets and dependencies retain their own terms.

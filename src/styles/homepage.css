@@ -136,3 +136,33 @@
 .section--body--item--play.active {
   display: flex;
 }
+
+.local-playlist { background:#121715;color:#f8fff5;min-height:100vh;padding:0 5vw 4rem;color-scheme:dark; }
+.local-playlist section { max-width:1000px;margin:auto; }
+.local-playlist header { display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid #49524c;color:#abe79b; }
+.local-playlist header b { font-size:21px; }
+.local-playlist h1 { margin:48px 0 12px;font-size:clamp(48px,7vw,88px);letter-spacing:-.07em;line-height:1; }
+.local-playlist p { color:#c4cec5;line-height:1.5;margin:8px 0 24px; }
+.local-playlist form,.local-track { display:grid;gap:12px;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr)) auto; }
+.local-playlist input { background:#212924;color:white;border:1px solid #687a70;padding:13px;border-radius:8px;min-width:0;font-size:16px; }
+.local-playlist input::placeholder { color:#bdc7bf; }
+.local-playlist button { background:#abe79b;color:#142514;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:25px;cursor:pointer;border:0; }
+.local-playlist button:hover { background:white; }
+.local-playlist :focus-visible { outline:3px solid #ffc976;outline-offset:3px; }
+.local-track { grid-template-columns:1fr 95px 90px 130px;border-top:1px solid #424d48;padding:18px 0;font-variant-numeric:tabular-nums;color:#c4cec5; }
+.local-track span:first-child { overflow-wrap:anywhere;padding-left:62px;position:relative; }
+.local-track span:first-child::before { content:"";position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:repeating-radial-gradient(circle,#161d17 0 2px,var(--vinyl,#abe79b) 3px 5px); }
+.local-track:nth-of-type(even) { --vinyl:#fbd19e; }
+.local-track:nth-of-type(3n) { --vinyl:#aba9f2; }
+.local-track strong { display:block;color:white;font-size:19px;margin-bottom:5px; }
+.local-track button { background:transparent;color:#abe79b;border:1px solid #68836b; }
+.local-track button:hover { color:#142514; }
+.local-track a { color:#e0f7dd;text-underline-offset:4px;padding:12px 0; }
+@media(max-width:720px) {
+ .local-playlist form { grid-template-columns:1fr 1fr; }
+ .local-playlist form input[type=url], .local-playlist form button { grid-column:1/-1; }
+ .local-track { grid-template-columns:1fr auto; }
+ .local-track button { padding:12px; }
+ .local-playlist h1 { margin-top:24px; }
+ .local-playlist header { font-size:14px; }
+}

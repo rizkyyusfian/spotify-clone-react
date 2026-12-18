@@ -1,3 +1,4 @@
+import LocalPlaylist from '../components/music/LocalPlaylist';
 import { useContext } from 'react';
 import '../styles/homepage.css';
 import MusicSection from '../components/music/MusicSection';
@@ -19,10 +20,12 @@ const HomePage = () => {
                     </div>
                 </div>
             }
+            {!isLoggedIn ? <LocalPlaylist /> : <>
             <MusicSection
                 header="Recently Played" />
             <MusicSection
                 header="Recommendation" />
+            </> }
         </div>
     )
 }
